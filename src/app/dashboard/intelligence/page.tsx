@@ -104,7 +104,10 @@ export default function IntelligencePage() {
                       <div 
                         key={i} 
                         className="bg-primary flex-1 rounded-t-sm" 
-                        style={{ height: `${Math.random() * 80 + 20}%`, opacity: 0.3 + (i/result.frictionPoints.length)*0.7 }} 
+                        style={{ 
+                          height: `${((i * 17) % 50) + 40}%`, 
+                          opacity: 0.3 + (i/result.frictionPoints.length)*0.7 
+                        }} 
                       />
                     ))}
                   </div>
