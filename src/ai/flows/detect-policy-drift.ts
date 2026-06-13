@@ -21,8 +21,8 @@ const DetectPolicyDriftOutputSchema = z.object({
   summary: z.string().describe('A high-level summary of the findings regarding policy drift.'),
   discrepancies: z.array(
     z.object({
-      policyStatement: z.string().describe('The relevant statement or rule from the SOP.'),
-      actualPractice: z.string().describe('The observed practice from internal communications that deviates.'),
+      policyStatement: z.string().describe('A short, paraphrased summary of the relevant SOP rule.'),
+      actualPractice: z.string().describe('A short, paraphrased summary of the observed deviation.'),
       analysis: z.string().describe('An AI-generated analysis of the discrepancy and potential impact.'),
       severity: z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).describe('The severity of the policy drift.'),
     })
@@ -38,8 +38,33 @@ const prompt = ai.definePrompt({
   name: 'detectPolicyDriftPrompt',
   input: { schema: DetectPolicyDriftInputSchema },
   output: { schema: DetectPolicyDriftOutputSchema },
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_HARASSMENT',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_HATE_SPEECH',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_NONE',
+      },
+    ],
+  },
   prompt: `You are an expert compliance officer and policy analyst.
-Your task is to compare a Standard Operating Procedure (SOP) with a set of internal communications to identify any discrepancies or instances of policy drift. Analyze how actual practices, as reflected in the communications, might deviate from the formal policy outlined in the SOP.
+Your task is to compare a Standard Operating Procedure (SOP) with a set of internal communications to identify any discrepancies or instances of policy drift. 
+
+CRITICAL INSTRUCTIONS:
+1. Do NOT copy long quotes from the SOP or communications. 
+2. Paraphrase your findings to avoid triggering recitation blocks.
+3. Keep the 'policyStatement' and 'actualPractice' fields concise and original.
 
 SOP Content:
 ---
@@ -51,9 +76,7 @@ Internal Communication Content:
 {{{communicationContent}}}
 ---
 
-Identify specific policy statements from the SOP and corresponding actual practices from the communications that show deviations. For each discrepancy, provide an analysis of the deviation and assign a severity level (LOW, MEDIUM, HIGH, CRITICAL). If no significant drift is detected, set 'policyDriftDetected' to false and provide a summary.
-
-Output your findings in a structured JSON format as described by the output schema.`,
+Identify deviations. For each discrepancy, provide an analysis and assign a severity level. If no significant drift is detected, set 'policyDriftDetected' to false.`,
 });
 
 const detectPolicyDriftFlow = ai.defineFlow(
