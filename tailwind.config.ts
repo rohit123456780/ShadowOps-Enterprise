@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Space Grotesk', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -65,6 +65,14 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        brand: {
+          indigo: '#3E63DD',
+          emerald: '#10B981',
+          red: '#EF4444',
+          orange: '#F59E0B',
+          blue: '#3B82F6',
+          pink: '#EC4899',
+        }
       },
       borderRadius: {
         lg: 'var(--radius)',
