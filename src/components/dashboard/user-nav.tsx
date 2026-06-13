@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   Avatar,
   AvatarFallback,
@@ -17,6 +18,16 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 export function UserNav() {
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="h-8 w-8 rounded-full bg-white/5 animate-pulse" />
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

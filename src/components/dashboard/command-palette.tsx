@@ -1,19 +1,19 @@
 "use client"
 
 import * as React from "react"
-import { Search, Command, Zap, Shield, HelpCircle } from "lucide-react"
+import { Search, Zap, Shield, HelpCircle } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { 
   Dialog, 
   DialogContent, 
-  DialogHeader, 
-  DialogTitle 
 } from "@/components/ui/dialog"
 
 export function CommandPalette() {
   const [open, setOpen] = React.useState(false)
+  const [mounted, setMounted] = React.useState(false)
 
   React.useEffect(() => {
+    setMounted(true)
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
@@ -23,6 +23,15 @@ export function CommandPalette() {
     document.addEventListener("keydown", down)
     return () => document.removeEventListener("keydown", down)
   }, [])
+
+  if (!mounted) {
+    return (
+      <div className="flex w-full max-w-md items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-muted-foreground">
+        <Search className="h-4 w-4" />
+        <span className="flex-1 text-left">Search Sentinel...</span>
+      </div>
+    )
+  }
 
   return (
     <>
