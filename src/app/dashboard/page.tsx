@@ -1,95 +1,129 @@
+"use client"
+
+import * as React from "react"
 import { 
   ShieldAlert, 
-  Activity, 
+  Search,
   Zap, 
-  Target,
-  ArrowUpRight,
-  TrendingDown,
-  Clock
+  ArrowRight,
+  History,
+  Info
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { FrictionHeatmap } from "@/components/dashboard/friction-heatmap"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export default function DashboardPage() {
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null
+
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold font-headline tracking-tight">Command Center</h1>
-        <p className="text-muted-foreground mt-1">Real-time operational monitoring and AI-driven sentinel insights.</p>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard 
-          title="Active Anomalies" 
-          value="42" 
-          change="+12%" 
-          trend="up" 
-          icon={Activity} 
-          color="status-critical" 
-        />
-        <StatCard 
-          title="Policy Drift Index" 
-          value="8.2" 
-          change="-4%" 
-          trend="down" 
-          icon={ShieldAlert} 
-          color="status-warning" 
-        />
-        <StatCard 
-          title="Automated Resolutions" 
-          value="1,284" 
-          change="+18%" 
-          trend="up" 
-          icon={Zap} 
-          color="status-success" 
-        />
-        <StatCard 
-          title="Friction Score" 
-          value="Critical" 
-          change="Urgent" 
-          trend="neutral" 
-          icon={Target} 
-          color="status-compliance" 
-        />
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
-        <div className="lg:col-span-4">
-          <FrictionHeatmap />
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-4xl font-bold font-headline tracking-tight text-white">Command Center</h1>
+          <p className="text-muted-foreground mt-2 text-lg">Active AI Sentinel overlooking your enterprise operations.</p>
         </div>
-        <Card className="lg:col-span-3 bg-white/5 border-white/10">
+        <div className="flex gap-2">
+           <div className="px-4 py-2 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full flex items-center gap-2">
+             <div className="h-2 w-2 rounded-full bg-brand-emerald animate-pulse" />
+             <span className="text-xs font-bold text-brand-emerald uppercase tracking-tighter">Systems Operational</span>
+           </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="bg-white/5 border-white/10 hover:border-primary/50 transition-all group relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+            <Search className="h-24 w-24" />
+          </div>
           <CardHeader>
-            <CardTitle className="font-headline">Recent System Alerts</CardTitle>
-            <CardDescription>Critical findings from the last 24 hours</CardDescription>
+            <CardTitle className="text-2xl font-headline flex items-center gap-3">
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Search className="h-6 w-6 text-primary" />
+              </div>
+              Agent Terminal
+            </CardTitle>
+            <CardDescription className="text-base">
+              Identify manual workarounds and friction points in unstructured operational logs.
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-6">
-              <AlertItem 
-                title="Cross-team Dependency Failure" 
-                desc="DevOps and Infosec communication gap detected in project 'Vanguard'."
-                time="2m ago"
-                type="critical"
-              />
-              <AlertItem 
-                title="SOP Policy Drift" 
-                desc="Actual expense approvals bypass 'Rule 4.2' in EMEA region."
-                time="45m ago"
-                type="warning"
-              />
-              <AlertItem 
-                title="Shadow Work Identified" 
-                desc="Manual Excel workarounds detected for legacy inventory sync."
-                time="2h ago"
-                type="info"
-              />
-              <AlertItem 
-                title="Compliance Override" 
-                desc="Manager bypass detected for biometric login policy."
-                time="5h ago"
-                type="compliance"
-              />
+            <Link href="/dashboard/intelligence">
+              <Button className="w-full group">
+                Open Terminal
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border-white/10 hover:border-brand-pink/50 transition-all group relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+            <ShieldAlert className="h-24 w-24" />
+          </div>
+          <CardHeader>
+            <CardTitle className="text-2xl font-headline flex items-center gap-3">
+              <div className="p-2 bg-brand-pink/10 rounded-lg">
+                <ShieldAlert className="h-6 w-6 text-brand-pink" />
+              </div>
+              Policy Guardian
+            </CardTitle>
+            <CardDescription className="text-base">
+              Detect discrepancies between formal SOPs and real-world team communications.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/dashboard/drift">
+              <Button variant="outline" className="w-full group border-brand-pink/20 hover:bg-brand-pink/10 hover:text-brand-pink">
+                Audit Compliance
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2 bg-white/5 border-white/10">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="font-headline">Recent Findings</CardTitle>
+                <CardDescription>Intelligence mined during your current session</CardDescription>
+              </div>
+              <History className="h-4 w-4 text-muted-foreground" />
             </div>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-col items-center justify-center py-12 text-center space-y-4">
+              <div className="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center">
+                <Info className="h-6 w-6 text-muted-foreground/50" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-medium text-muted-foreground">No analysis results yet</p>
+                <p className="text-sm text-muted-foreground/60 max-w-xs">
+                  Run an analysis in the Agent Terminal or Policy Guardian to see dynamic insights here.
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border-white/10">
+          <CardHeader>
+            <CardTitle className="font-headline">System Status</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <StatusItem label="LLM Reasoning Engine" status="Online" color="text-brand-emerald" />
+            <StatusItem label="Policy Ingestion" status="Standby" color="text-brand-blue" />
+            <StatusItem label="Drift Detection" status="Standby" color="text-brand-blue" />
+            <StatusItem label="Log Parsing" status="Standby" color="text-brand-blue" />
           </CardContent>
         </Card>
       </div>
@@ -97,54 +131,11 @@ export default function DashboardPage() {
   )
 }
 
-function StatCard({ title, value, change, trend, icon: Icon, color }: any) {
+function StatusItem({ label, status, color }: { label: string, status: string, color: string }) {
   return (
-    <Card className="bg-white/5 border-white/10 overflow-hidden relative">
-      <div className={`absolute top-0 left-0 w-1 h-full bg-current ${color}`} />
-      <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-        <Icon className={`h-4 w-4 ${color}`} />
-      </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold font-headline">{value}</div>
-        <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-          {trend === 'up' ? <ArrowUpRight className="h-3 w-3 text-brand-emerald" /> : 
-           trend === 'down' ? <TrendingDown className="h-3 w-3 text-brand-red" /> : null}
-          <span className={trend === 'up' ? 'text-brand-emerald' : trend === 'down' ? 'text-brand-red' : ''}>
-            {change}
-          </span>
-          since last interval
-        </p>
-      </CardContent>
-    </Card>
-  )
-}
-
-function AlertItem({ title, desc, time, type }: any) {
-  const typeMap: any = {
-    critical: { color: 'bg-brand-red', icon: ShieldAlert },
-    warning: { color: 'bg-brand-orange', icon: Activity },
-    info: { color: 'bg-brand-blue', icon: Zap },
-    compliance: { color: 'bg-brand-pink', icon: ShieldAlert },
-  }
-  
-  const current = typeMap[type]
-
-  return (
-    <div className="flex gap-4">
-      <div className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${current.color} bg-opacity-20`}>
-        <current.icon className={`h-4 w-4 text-opacity-100`} style={{ color: current.color.replace('bg-', '') }} />
-      </div>
-      <div className="flex-1 space-y-1">
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-semibold">{title}</p>
-          <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-            <Clock className="h-3 w-3" />
-            {time}
-          </span>
-        </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
-      </div>
+    <div className="flex items-center justify-between">
+      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className={cn("text-xs font-bold uppercase tracking-widest", color)}>{status}</span>
     </div>
   )
 }
