@@ -1,6 +1,7 @@
 import { Layers, Network, Zap, GitBranch, ArrowUpRight } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 
 export default function WorkflowMap() {
   return (

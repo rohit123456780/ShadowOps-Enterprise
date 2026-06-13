@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
 
 const exceptions = [
   { id: "EXC-9921", dept: "Engineering", title: "API Rate Limit Breach", severity: "High", time: "2h ago", status: "Open" },

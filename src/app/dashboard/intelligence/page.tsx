@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 import { analyzeOperationalFriction, type AnalyzeOperationalFrictionOutput } from "@/ai/flows/analyze-operational-friction"
 import { useToast } from "@/hooks/use-toast"
+import { cn } from "@/lib/utils"
 
 export default function IntelligencePage() {
   const [logs, setLogs] = React.useState("")
